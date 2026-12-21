@@ -17,7 +17,8 @@ def queries_for_list(client):
 
 
 class ProductListQueryTests(TestCase):
-    # 목록을 여는 쿼리 수가 상품 수와 무관하다
+    # 기능: 목록을 여는 쿼리 수가 상품 수와 무관하다 (G1) · F-CATALOG-010 · T-CATALOG-010-REG-001
+    # 경우: 상품 5개 → 25개로 늘림 → 목록 5줄 · 25줄, 쿼리 수가 같고 8개 이하
     def test_g1_queries_independent_of_product_count(self):
         category = make_category("대량", "bulk", display_order=99)
         stores = [make_store(), make_store(), make_store(is_open=False)]
